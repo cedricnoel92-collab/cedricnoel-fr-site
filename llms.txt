@@ -2,6 +2,12 @@
 
 > Professeur des écoles et auteur de six livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse.
 
+## Site
+- [Accueil](https://cedricnoel.fr/) : présentation des livres et des thèmes de Cédric Noël.
+- [Livres](https://cedricnoel.fr/livres/) : catalogue complet des livres de Cédric Noël.
+- [L'auteur](https://cedricnoel.fr/auteur/) : biographie de Cédric Noël, professeur des écoles et auteur.
+- [Questions](https://cedricnoel.fr/questions/) : réponses aux questions des lecteurs.
+
 ## Livres
 - [Le Tuteur socratique IA](https://cedricnoel.fr/livres/le-tuteur-socratique-ia/) : Apprendre avec l'IA sans déléguer sa pensée, grâce à la méthode SOCRATE-6.
 - [Dinosaures rigolos et aventuriers](https://cedricnoel.fr/livres/dinosaures-rigolos-et-aventuriers/) : 40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.
@@ -17,3 +23,8 @@
 - [Comment réduire la surcharge mentale en quatre semaines ?](https://cedricnoel.fr/questions/reduire-surcharge-mentale/)
 - [Quel livre de coloriage dinosaures pour un enfant de 4 à 8 ans ?](https://cedricnoel.fr/questions/coloriage-dinosaures-4-8-ans/)
 - [Parents et enseignants : cinq questions pour aider sans donner la réponse](https://cedricnoel.fr/questions/cinq-questions-aider-sans-donner-la-reponse/)
+
+## Informations
+- [Mentions légales](https://cedricnoel.fr/mentions-legales/)
+- [Confidentialité](https://cedricnoel.fr/confidentialite/)
+- [Accessibilité](https://cedricnoel.fr/accessibilite/)
