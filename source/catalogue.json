@@ -1,0 +1,209 @@
+{
+ "livres": [
+  {
+   "accroche": "Apprendre avec l'IA sans déléguer sa pensée, grâce à la méthode SOCRATE-6.",
+   "broche": "https://www.amazon.fr/dp/B0HW37CPLX",
+   "cover": "tuteur.jpg",
+   "date": "2026-12-14",
+   "date_fr": "14 décembre 2026",
+   "isbn": "9798152158038",
+   "kindle": "https://www.amazon.fr/dp/B0HTKGXM68",
+   "pages": 166,
+   "public": "Enseignants, formateurs, parents, étudiants et apprenants",
+   "resume": "Une réponse immédiate peut donner l'illusion de comprendre. Ce guide montre comment transformer l'intelligence artificielle en tuteur socratique qui questionne, guide et encourage l'apprenant à expliquer et vérifier son raisonnement. Appuyé sur les sciences cognitives, il présente la méthode SOCRATE-6, des protocoles et des dialogues pour enseignants, formateurs, parents, étudiants et apprenants autonomes. Trois annexes comprennent notamment 20 prompts et 8 schémas pédagogiques. L'objectif : apprendre avec l'IA sans lui déléguer sa pensée.",
+   "slug": "le-tuteur-socratique-ia",
+   "theme": "pedagogie",
+   "theme_label": "IA & apprentissage",
+   "titre": "Le Tuteur socratique IA",
+   "benefices": [
+    "Méthode SOCRATE-6 complète, chapitre 7",
+    "20 prompts et 8 schémas pédagogiques en annexe",
+    "Dialogues concrets pour enseignants, parents et étudiants"
+   ],
+   "exemple": "Exemple de dialogue, reformulation originale inspirée du chapitre 10 : « Une recette demande 300 g de farine pour 12 crêpes. Combien pour 6 crêpes ? » Le tuteur répond par une question : « Quel lien y a-t-il entre 6 et 12 ? » L'apprenant trouve la moitié, puis vérifie son résultat. C'est le principe SOCRATE-6, chapitre 7 : Statut, Objectif, Contraintes, Rythme, Adaptation, Transfert."
+  },
+  {
+   "accroche": "40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.",
+   "broche": "https://www.amazon.fr/dp/B0HX6BVVJ2",
+   "cover": "dinosaures.jpg",
+   "date": "2026-12-22",
+   "date_fr": "22 décembre 2026",
+   "isbn": "9798155402190",
+   "pages": 86,
+   "public": "Enfants de 4 à 8 ans et leurs proches",
+   "resume": "Un album de coloriage pour les enfants de 4 à 8 ans. Quarante scènes amusantes mettent en scène des dinosaures chefs cuisiniers, pirates, explorateurs, astronautes et bien d'autres. Des contours épais et des formes généreuses, dans un grand format de 21,59 × 27,94 cm, facilitent le coloriage. Chaque dessin est imprimé au recto ; une empreinte de dinosaure décore le verso. Un nuancier d'œufs pour essayer les couleurs et un diplôme à personnaliser complètent l'album. Avec des feutres, il est recommandé de glisser une feuille épaisse sous la page.",
+   "slug": "dinosaures-rigolos-et-aventuriers",
+   "theme": "jeunesse",
+   "theme_label": "Jeunesse & coloriage",
+   "titre": "Dinosaures rigolos et aventuriers",
+   "benefices": [
+    "40 scènes, contours épais faciles à colorier",
+    "Grand format 21,59 × 27,94 cm, dessin au recto",
+    "Nuancier d'œufs et diplôme à personnaliser"
+   ],
+   "exemple": "Deux aperçus authentiques du livre : le T-Rex chef cuisinier et le Parasaurolophus explorateur.",
+   "apercus": [
+    {
+     "src": "/apercus/dinosaures-cuisinier.png",
+     "alt": "Coloriage d'un T-Rex en toque tenant une poêle devant une pile de crêpes"
+    },
+    {
+     "src": "/apercus/dinosaures-explorateur.png",
+     "alt": "Coloriage d'un dinosaure à la loupe observant une coccinelle dans la jungle"
+    }
+   ]
+  },
+  {
+   "accroche": "Enquête scientifique, philosophique et juridique sur la conscience des machines.",
+   "cover": "ia-consciente.jpg",
+   "date": "2026-12-21",
+   "date_fr": "21 décembre 2026",
+   "kindle": "https://www.amazon.fr/dp/B0HX31GJQ3",
+   "public": "Lecteurs de sciences cognitives et de philosophie, professionnels de l'IA",
+   "resume": "Une intelligence artificielle qui décrit ses états internes éprouve-t-elle réellement quelque chose ou imite-t-elle le langage de l'expérience ? Cette enquête scientifique, philosophique et juridique distingue les capacités de raisonnement, la métacognition, la conscience et la sentience. Elle confronte les grandes théories de la conscience aux résultats de la recherche sur les machines, examine les divergences entre experts et étudie les conséquences psychologiques, éthiques et juridiques de cette question. Un essai pour apprendre à distinguer les observations des interprétations, sans confondre comportement convaincant et expérience subjective.",
+   "slug": "lia-est-elle-consciente",
+   "theme": "conscience",
+   "theme_label": "Science & conscience",
+   "titre": "L'IA est-elle consciente ?",
+   "benefices": [
+    "Enquête scientifique, philosophique et juridique",
+    "Grandes théories de la conscience confrontées aux machines",
+    "Distinguer comportement convaincant et expérience subjective"
+   ],
+   "exemple": "Si une intelligence artificielle dit qu'elle ressent de la peur, faut-il conclure qu'elle éprouve réellement cette émotion ? Il faut distinguer ce qu'elle produit, sa capacité à décrire ses états et la question de l'expérience subjective. Un comportement convaincant n'est pas à lui seul une démonstration de conscience.",
+   "pages": 204,
+   "isbn": "9798154866368",
+   "broche": "https://www.amazon.fr/dp/B0HXCTZPGY",
+   "broche_note": "Broché publié le 22 décembre 2026, en vente sur Amazon.fr."
+  },
+  {
+   "accroche": "Science, symboles et discernement au quotidien, en seize chapitres.",
+   "broche": "https://www.amazon.fr/dp/B0HW9HJXKH",
+   "cover": "architecte.jpg",
+   "date": "2026-12-16",
+   "date_fr": "16 décembre 2026",
+   "isbn": "9798153018072",
+   "kindle": "https://www.amazon.fr/dp/B0HW9P2C4S",
+   "pages": 200,
+   "public": "Lecteurs intéressés par la science, la conscience et le discernement",
+   "resume": "Un salut manqué peut sembler être un reproche. Une coïncidence peut nous toucher sans expliquer comment fonctionne le monde. De la cosmologie aux récits anciens, du sommeil à la façon de traverser un conflit, L'Architecte intérieur propose de distinguer ce que l'on observe, ce que l'on interprète et ce que l'on peut faire. Au fil de seize chapitres, des scènes ordinaires, des schémas et des exercices courts invitent à faire dialoguer science et questions de sens, avec curiosité et discernement.",
+   "slug": "larchitecte-interieur",
+   "theme": "discernement",
+   "theme_label": "Discernement",
+   "titre": "L'Architecte intérieur",
+   "benefices": [
+    "16 chapitres, scènes ordinaires et exercices courts",
+    "Science et questions de sens en dialogue",
+    "Distinguer observer, interpréter et agir"
+   ],
+   "exemple": "Quelqu'un ne vous salue pas. Fait observé : pas de salut. Interprétation possible : cette personne m'en veut. Mais est-ce la seule explication ? Le livre invite à distinguer observation, interprétation et action, sans croire trop vite."
+  },
+  {
+   "accroche": "Ce que l'IA changera réellement d'ici 2035, au-delà des annonces.",
+   "broche": "https://www.amazon.fr/dp/B0HV52SJTH",
+   "cover": "avenir.jpg",
+   "date": "2026-12-07",
+   "date_fr": "7 décembre 2026",
+   "kindle": "https://www.amazon.fr/dp/B0HV5DTD6X",
+   "pages": 214,
+   "public": "Professionnels, décideurs et lecteurs intéressés par l'IA",
+   "resume": "Entre promesses spectaculaires et scénarios alarmistes, qu'est-ce que l'intelligence artificielle changera réellement d'ici 2035 ? Cet essai propose cinq filtres pour analyser les annonces technologiques, comparer les visions des dirigeants et explorer trois trajectoires possibles. Il examine les usages et les limites de l'IA au travail, dans l'éducation, dans la santé et dans la vie quotidienne. Accessible aux non-spécialistes, il distingue les faits des projections et propose des pistes d'adaptation pour agir avec lucidité.",
+   "slug": "lavenir-reel-de-lintelligence-artificielle",
+   "theme": "prospective",
+   "theme_label": "Prospective IA",
+   "titre": "L'Avenir réel de l'intelligence artificielle",
+   "benefices": [
+    "5 filtres pour analyser les annonces technologiques",
+    "Trois trajectoires possibles d'ici 2035",
+    "Travail, éducation, santé et vie quotidienne"
+   ],
+   "exemple": "Une entreprise annonce qu'une IA remplacera bientôt une grande partie de son travail. Avant de conclure, quels besoins en ressources, quels coûts, quelles règles et quels usages réels rendent cette annonce plausible ? Le livre propose cinq filtres et trois trajectoires possibles pour analyser le changement jusqu'en 2035."
+  },
+  {
+   "accroche": "Un programme en quatre semaines contre la surcharge mentale et les interruptions.",
+   "broche": "https://www.amazon.fr/dp/B0HV5QGT5H",
+   "cover": "cerveau.jpg",
+   "date": "2026-12-07",
+   "date_fr": "7 décembre 2026",
+   "isbn": "9798149929672",
+   "kindle": "https://www.amazon.fr/dp/B0HV5HR549",
+   "pages": 170,
+   "public": "Adultes et professionnels débordés, parents",
+   "resume": "Entre messages, réunions et urgences, comment retrouver du temps pour avancer sur ce qui compte ? Reprendre son cerveau propose un programme en quatre semaines pour repérer les interruptions, préparer la reprise d'une tâche, protéger des créneaux de concentration et retrouver de vraies pauses. Le guide comprend 28 exercices courts, 8 schémas, 10 scripts à adapter et un carnet de suivi. Quand la semaine déraille, le « Mode Tempête » aide à conserver les gestes essentiels au lieu de tout abandonner.",
+   "slug": "reprendre-son-cerveau",
+   "theme": "organisation",
+   "theme_label": "Organisation",
+   "titre": "Reprendre son cerveau",
+   "benefices": [
+    "Programme en 4 semaines contre la surcharge mentale",
+    "28 exercices courts, 8 schémas, 10 scripts",
+    "Mode Tempête quand la semaine déraille"
+   ],
+   "exemple": "Une notification vous coupe en pleine tâche. Avant d'ouvrir autre chose, notez en une phrase où vous en êtes et la prochaine action à effectuer. Vous aurez un point de reprise. Le guide propose un programme en quatre semaines et un Mode Tempête pour les journées chargées."
+  }
+ ],
+ "questions": [
+  {
+   "developpement": [
+    "Le risque n'est pas l'outil, c'est le réflexe : copier une réponse donne l'illusion de comprendre et empêche l'apprentissage. Le bon usage inverse les rôles : l'IA devient un tuteur socratique qui questionne, propose un indice à la fois et demande à l'enfant d'expliquer avec ses mots.",
+    "Concrètement : interdire la première demande « donne-moi la réponse », la remplacer par « pose-moi une question pour m'aider à démarrer », puis « vérifie mon raisonnement sans le corriger à ma place ». C'est le principe de la méthode SOCRATE-6 présentée dans Le Tuteur socratique IA, avec des dialogues et 20 prompts prêts à l'emploi pour les parents et les enseignants."
+   ],
+   "livre": "le-tuteur-socratique-ia",
+   "question": "Comment aider son enfant à utiliser l'IA sans faire ses devoirs à sa place ?",
+   "reponse_courte": "En lui apprenant à demander à l'IA des questions et des indices plutôt que des réponses : l'enfant explique son raisonnement, l'IA relance, et c'est lui qui conclut.",
+   "slug": "aider-son-enfant-ia-devoirs"
+  },
+  {
+   "developpement": [
+    "Plutôt que de laisser l'IA jouer l'oracle, SOCRATE-6 lui assigne un statut de tuteur, un objectif d'apprentissage, des contraintes explicites comme ne jamais donner la réponse complète, un rythme d'indices progressifs, une adaptation au niveau de l'apprenant et une phase de transfert où l'on vérifie ce qui est acquis sans aide.",
+    "La méthode est présentée au chapitre 7 du Tuteur socratique IA, avec des protocoles, des dialogues et 20 prompts en annexe."
+   ],
+   "livre": "le-tuteur-socratique-ia",
+   "question": "Qu'est-ce que la méthode SOCRATE-6 ?",
+   "reponse_courte": "SOCRATE-6 est un cadre en six réglages, statut, objectif, contraintes, rythme, adaptation et transfert, pour transformer une IA en tuteur qui fait progresser au lieu de répondre à la place de l'apprenant.",
+   "slug": "methode-socrates-6"
+  },
+  {
+   "developpement": [
+    "La difficulté est de distinguer comportement convaincant et expérience subjective. Les grandes théories de la conscience ne donnent pas le même verdict sur les machines, et les experts divergent.",
+    "L'IA est-elle consciente ? confronte ces théories aux résultats de la recherche, distingue raisonnement, métacognition, conscience et sentience, et examine les conséquences psychologiques, éthiques et juridiques de la question."
+   ],
+   "livre": "lia-est-elle-consciente",
+   "question": "Une IA peut-elle vraiment être consciente ?",
+   "reponse_courte": "Aucune preuve ne l'établit aujourd'hui : une IA peut décrire des états internes et imiter le langage de l'expérience sans que rien ne démontre qu'elle éprouve quoi que ce soit.",
+   "slug": "ia-consciente-ou-imitation"
+  },
+  {
+   "developpement": [
+    "Reprendre son cerveau propose un programme en quatre semaines, 28 exercices courts, 8 schémas, 10 scripts à adapter et un carnet de suivi.",
+    "Quand la semaine déraille, le « Mode Tempête » aide à conserver les gestes essentiels au lieu de tout abandonner."
+   ],
+   "livre": "reprendre-son-cerveau",
+   "question": "Comment réduire la surcharge mentale en quatre semaines ?",
+   "reponse_courte": "En traitant les interruptions comme le problème central : les repérer, préparer la reprise de chaque tâche, protéger des créneaux de concentration et réinstaller de vraies pauses, semaine après semaine.",
+   "slug": "reduire-surcharge-mentale"
+  },
+  {
+   "developpement": [
+    "Dinosaures rigolos et aventuriers propose 40 scènes, chefs cuisiniers, pirates, explorateurs, astronautes, en grand format 21,59 × 27,94 cm.",
+    "Chaque dessin est imprimé au recto, une empreinte de dinosaure décore le verso, avec un nuancier d'œufs pour essayer les couleurs et un diplôme à personnaliser."
+   ],
+   "livre": "dinosaures-rigolos-et-aventuriers",
+   "question": "Quel livre de coloriage dinosaures pour un enfant de 4 à 8 ans ?",
+   "reponse_courte": "Un album grand format, contours épais et formes généreuses, avec un dessin par page au recto : c'est ce qui rend le coloriage facile et gratifiant à cet âge.",
+   "slug": "coloriage-dinosaures-4-8-ans"
+  },
+  {
+   "slug": "cinq-questions-aider-sans-donner-la-reponse",
+   "question": "Parents et enseignants : cinq questions pour aider sans donner la réponse",
+   "reponse_courte": "Avant de corriger un exercice, posez une seule question à la fois : qu'est-ce qu'on cherche, qu'as-tu déjà repéré, avec quoi pourrais-tu le montrer, comment vérifier ton résultat, et peux-tu refaire le raisonnement avec un autre exemple ?",
+   "developpement": [
+    "En classe. Sur une droite graduée, on part de 3 et on avance de quatre dixièmes. Au lieu de donner la réponse, demandez : « Combien de dixièmes sont déjà contenus dans 3 ? » L'apprenant peut retrouver 30 dixièmes, puis ajouter les quatre sauts : 34/10 = 3,4. Pour vérifier le transfert, recommencez à partir de 2 avec sept sauts.",
+    "À la maison. On partage équitablement 24 autocollants entre six personnes. Demandez comment représenter six groupes, puis comment vérifier que les groupes réunis contiennent bien 24 autocollants.",
+    "Avec l'IA. Demandez à l'assistant de poser une seule question, d'attendre la réponse puis d'adapter la relance, sans faire l'exercice à la place de l'apprenant. L'adulte relit la question proposée avant de la poser : l'outil ne remplace jamais son jugement. Aucune donnée d'élève n'est nécessaire.",
+    "Cette fiche est une ressource originale de Cédric Noël, librement imprimable, et non un extrait du livre. Elle illustre le principe du Tuteur socratique IA : aider à penser plutôt que donner la réponse."
+   ],
+   "livre": "le-tuteur-socratique-ia"
+  }
+ ]
+}
