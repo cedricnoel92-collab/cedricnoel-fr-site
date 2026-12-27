@@ -1,6 +1,6 @@
 # Cédric Noël — Auteur
 
-> Professeur des écoles et auteur de six livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse.
+> Professeur des écoles et auteur de 7 livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse, thriller psychologique.
 
 ## Site
 - [Accueil](https://cedricnoel.fr/) : présentation des livres et des thèmes de Cédric Noël.
@@ -9,6 +9,7 @@
 - [Questions](https://cedricnoel.fr/questions/) : réponses aux questions des lecteurs.
 
 ## Livres
+- [Ce qu'elle a dit à la machine](https://cedricnoel.fr/livres/ce-quelle-a-dit-a-la-machine/) : À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu.
 - [Le Tuteur socratique IA](https://cedricnoel.fr/livres/le-tuteur-socratique-ia/) : Apprendre avec l'IA sans déléguer sa pensée, grâce à la méthode SOCRATE-6.
 - [Dinosaures rigolos et aventuriers](https://cedricnoel.fr/livres/dinosaures-rigolos-et-aventuriers/) : 40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.
 - [L'IA est-elle consciente ?](https://cedricnoel.fr/livres/lia-est-elle-consciente/) : Enquête scientifique, philosophique et juridique sur la conscience des machines.

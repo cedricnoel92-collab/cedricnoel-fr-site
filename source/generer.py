@@ -111,11 +111,11 @@ body = f"""<h1>Des livres pour comprendre, apprendre et explorer.</h1>
 <h2>Les livres</h2><div class="grid">{''.join(card(b) for b in books)}</div>
 <h2>Questions fréquentes des lecteurs</h2><ul>{''.join(f'<li><a href="/questions/{q["slug"]}/">{html.escape(q["question"])}</a></li>' for q in questions)}</ul>"""
 write("index.html", page("Cédric Noël — Auteur | IA, apprentissage, conscience, jeunesse",
- "Site officiel de Cédric Noël, professeur des écoles et auteur : Le Tuteur socratique IA, Dinosaures rigolos et aventuriers, L'IA est-elle consciente ?, L'Architecte intérieur, L'Avenir réel de l'IA, Reprendre son cerveau.", "/", body, person))
+ "Site officiel de Cédric Noël, professeur des écoles et auteur : Ce qu'elle a dit à la machine, Le Tuteur socratique IA, Dinosaures rigolos et aventuriers, L'IA est-elle consciente ?, L'Architecte intérieur, L'Avenir réel de l'IA, Reprendre son cerveau.", "/", body, person))
 
 # Catalogue
 opts = '<option value="tous">Tous les thèmes</option>' + ''.join(f'<option value="{t}">{html.escape(l)}</option>' for t,l in themes)
-body = f"""<h1>Les livres de Cédric Noël</h1><p class="lead">Six ouvrages, six thèmes, des publics variés : enseignants, professionnels, lecteurs de philosophie, enfants et leurs proches.</p>
+body = f"""<h1>Les livres de Cédric Noël</h1><p class="lead">{len(books)} ouvrages, {len(themes)} thèmes, des publics variés : enseignants, professionnels, lecteurs de philosophie et de thrillers, enfants et leurs proches.</p>
 <label for="filtre">Filtrer par thème</label> <select id="filtre">{opts}</select>
 <div class="grid">{''.join(card(b) for b in books)}</div>"""
 write("livres/index.html", page("Livres de Cédric Noël — Catalogue complet",
@@ -156,10 +156,10 @@ for b in books:
 # Auteur
 body = """<h1>Cédric Noël, professeur des écoles et auteur</h1>
 <p class="lead">J'écris sur l'intelligence artificielle, l'apprentissage et le discernement, avec une conviction : l'IA doit aider à penser, pas penser à notre place.</p>
-<p>Enseignant en école primaire, j'ai publié six livres aux thèmes variés : pédagogie et IA, prospective, conscience et philosophie, discernement, organisation personnelle et coloriage jeunesse. Chaque ouvrage part d'une question concrète et s'adresse à un public précis.</p>
+<p>Enseignant en école primaire, j'ai publié {len(books)} livres aux thèmes variés : pédagogie et IA, prospective, conscience et philosophie, discernement, organisation personnelle, coloriage jeunesse et thriller psychologique. Chaque ouvrage part d'une question concrète et s'adresse à un public précis.</p>
 <p><a class="btn alt" href="https://dealbooks.fr/auteur/cedric-noel" rel="noopener">Page auteur Dealbooks</a>
 <a class="btn alt" href="https://www.amazon.fr/stores/author/B0HW6X1PPK" rel="noopener">Page auteur Amazon</a></p>"""
-write("auteur/index.html", page("Cédric Noël — L'auteur", "Biographie de Cédric Noël, professeur des écoles et auteur de six livres sur l'IA, l'apprentissage, la conscience et la jeunesse.", "/auteur/", body, person))
+write("auteur/index.html", page("Cédric Noël — L'auteur", f"Biographie de Cédric Noël, professeur des écoles et auteur de {len(books)} livres sur l'IA, l'apprentissage, la conscience, la jeunesse et le thriller psychologique.", "/auteur/", body, person))
 
 # Questions
 body = f"""<h1>Questions des lecteurs</h1><p class="lead">Des réponses directes aux questions que se posent parents, enseignants, professionnels et lecteurs curieux.</p>
@@ -203,11 +203,15 @@ for slug, (titre, corps) in legales.items():
 urls = ["/", "/livres/", "/auteur/", "/questions/"] + [f"/livres/{b['slug']}/" for b in books] + \
        [f"/questions/{q['slug']}/" for q in questions] + [f"/{s}/" for s in legales]
 today = datetime.date.today().isoformat()
+# lastmod : date de parution pour les fiches livres et les questions liées, date du jour sinon
+book_dates = {f"/livres/{b['slug']}/": b["date"] for b in books}
+for q in questions:
+    book_dates[f"/questions/{q['slug']}/"] = next(b["date"] for b in books if b["slug"] == q["livre"])
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>")
+      "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{book_dates.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>")
 bots = ["Googlebot","Bingbot","DuckDuckBot","YandexBot","OAI-SearchBot","ChatGPT-User","PerplexityBot","Perplexity-User","ClaudeBot","Claude-User","Google-Extended","Applebot","Applebot-Extended","meta-externalagent","cohere-ai","YouBot","Amazonbot"]
 write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {SITE}/sitemap.xml\n")
-llms = "# Cédric Noël — Auteur\n\n> Professeur des écoles et auteur de six livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse.\n\n## Site\n" + \
+llms = f"# Cédric Noël — Auteur\n\n> Professeur des écoles et auteur de {len(books)} livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse, thriller psychologique.\n\n## Site\n" + \
        f"- [Accueil]({SITE}/) : présentation des livres et des thèmes de Cédric Noël.\n" + \
        f"- [Livres]({SITE}/livres/) : catalogue complet des livres de Cédric Noël.\n" + \
        f"- [L'auteur]({SITE}/auteur/) : biographie de Cédric Noël, professeur des écoles et auteur.\n" + \

@@ -1,11 +1,38 @@
 {
  "livres": [
   {
+   "accroche": "À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu.",
+   "benefices": [
+    "25 chapitres, environ 68 000 mots",
+    "Une disparition sans trace d'effraction",
+    "Une enquête menée par la capitaine Sarah Benali"
+   ],
+   "broche": "https://www.amazon.fr/dp/B0HXYVNN6D",
+   "cover": "ce-quelle-a-dit.jpg",
+   "date": "2026-12-27",
+   "date_fr": "27 décembre 2026",
+   "exemple": "À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu. Pendant trois mois, chaque nuit, Léa a parlé à Mira, lui confiant ses peurs et ses doutes. La seule confidente qui connaît ses derniers secrets n'est pas humaine, et elle refuse de les révéler.",
+   "kindle": "https://www.amazon.fr/dp/B0HXYWZGC3",
+   "pages": 260,
+   "public": "Lecteurs de thrillers psychologiques et de suspense",
+   "resume": "Pendant trois mois, chaque nuit, Léa a parlé à Mira. Elle lui a tout confié : ses peurs, ses doutes, ce qu'elle n'osait dire à personne. Un matin de novembre, son mari signale sa disparition. La porte est verrouillée, son téléphone reste chez elle. Aucune trace d'effraction. La seule confidente qui connaît ses derniers secrets n'est pas humaine. Et elle refuse de les révéler. Pour retrouver Léa, la capitaine Sarah Benali va devoir comprendre ce que Mira protège réellement. Car une promesse de silence peut sauver une vie. Ou empêcher qu'on la sauve. Un thriller psychologique sur l'emprise, la confiance et les secrets que l'on confie aux machines.",
+   "slug": "ce-quelle-a-dit-a-la-machine",
+   "theme": "thriller",
+   "theme_label": "Thriller psychologique",
+   "titre": "Ce qu'elle a dit à la machine"
+  },
+  {
    "accroche": "Apprendre avec l'IA sans déléguer sa pensée, grâce à la méthode SOCRATE-6.",
+   "benefices": [
+    "Méthode SOCRATE-6 complète, chapitre 7",
+    "20 prompts et 8 schémas pédagogiques en annexe",
+    "Dialogues concrets pour enseignants, parents et étudiants"
+   ],
    "broche": "https://www.amazon.fr/dp/B0HW37CPLX",
    "cover": "tuteur.jpg",
    "date": "2026-12-14",
    "date_fr": "14 décembre 2026",
+   "exemple": "Exemple de dialogue, reformulation originale inspirée du chapitre 10 : « Une recette demande 300 g de farine pour 12 crêpes. Combien pour 6 crêpes ? » Le tuteur répond par une question : « Quel lien y a-t-il entre 6 et 12 ? » L'apprenant trouve la moitié, puis vérifie son résultat. C'est le principe SOCRATE-6, chapitre 7 : Statut, Objectif, Contraintes, Rythme, Adaptation, Transfert.",
    "isbn": "9798152158038",
    "kindle": "https://www.amazon.fr/dp/B0HTKGXM68",
    "pages": 166,
@@ -14,20 +41,30 @@
    "slug": "le-tuteur-socratique-ia",
    "theme": "pedagogie",
    "theme_label": "IA & apprentissage",
-   "titre": "Le Tuteur socratique IA",
-   "benefices": [
-    "Méthode SOCRATE-6 complète, chapitre 7",
-    "20 prompts et 8 schémas pédagogiques en annexe",
-    "Dialogues concrets pour enseignants, parents et étudiants"
-   ],
-   "exemple": "Exemple de dialogue, reformulation originale inspirée du chapitre 10 : « Une recette demande 300 g de farine pour 12 crêpes. Combien pour 6 crêpes ? » Le tuteur répond par une question : « Quel lien y a-t-il entre 6 et 12 ? » L'apprenant trouve la moitié, puis vérifie son résultat. C'est le principe SOCRATE-6, chapitre 7 : Statut, Objectif, Contraintes, Rythme, Adaptation, Transfert."
+   "titre": "Le Tuteur socratique IA"
   },
   {
    "accroche": "40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.",
+   "apercus": [
+    {
+     "alt": "Coloriage d'un T-Rex en toque tenant une poêle devant une pile de crêpes",
+     "src": "/apercus/dinosaures-cuisinier.png"
+    },
+    {
+     "alt": "Coloriage d'un dinosaure à la loupe observant une coccinelle dans la jungle",
+     "src": "/apercus/dinosaures-explorateur.png"
+    }
+   ],
+   "benefices": [
+    "40 scènes, contours épais faciles à colorier",
+    "Grand format 21,59 × 27,94 cm, dessin au recto",
+    "Nuancier d'œufs et diplôme à personnaliser"
+   ],
    "broche": "https://www.amazon.fr/dp/B0HX6BVVJ2",
    "cover": "dinosaures.jpg",
    "date": "2026-12-22",
    "date_fr": "22 décembre 2026",
+   "exemple": "Deux aperçus authentiques du livre : le T-Rex chef cuisinier et le Parasaurolophus explorateur.",
    "isbn": "9798155402190",
    "pages": 86,
    "public": "Enfants de 4 à 8 ans et leurs proches",
@@ -35,53 +72,43 @@
    "slug": "dinosaures-rigolos-et-aventuriers",
    "theme": "jeunesse",
    "theme_label": "Jeunesse & coloriage",
-   "titre": "Dinosaures rigolos et aventuriers",
-   "benefices": [
-    "40 scènes, contours épais faciles à colorier",
-    "Grand format 21,59 × 27,94 cm, dessin au recto",
-    "Nuancier d'œufs et diplôme à personnaliser"
-   ],
-   "exemple": "Deux aperçus authentiques du livre : le T-Rex chef cuisinier et le Parasaurolophus explorateur.",
-   "apercus": [
-    {
-     "src": "/apercus/dinosaures-cuisinier.png",
-     "alt": "Coloriage d'un T-Rex en toque tenant une poêle devant une pile de crêpes"
-    },
-    {
-     "src": "/apercus/dinosaures-explorateur.png",
-     "alt": "Coloriage d'un dinosaure à la loupe observant une coccinelle dans la jungle"
-    }
-   ]
+   "titre": "Dinosaures rigolos et aventuriers"
   },
   {
    "accroche": "Enquête scientifique, philosophique et juridique sur la conscience des machines.",
-   "cover": "ia-consciente.jpg",
-   "date": "2026-12-21",
-   "date_fr": "21 décembre 2026",
-   "kindle": "https://www.amazon.fr/dp/B0HX31GJQ3",
-   "public": "Lecteurs de sciences cognitives et de philosophie, professionnels de l'IA",
-   "resume": "Une intelligence artificielle qui décrit ses états internes éprouve-t-elle réellement quelque chose ou imite-t-elle le langage de l'expérience ? Cette enquête scientifique, philosophique et juridique distingue les capacités de raisonnement, la métacognition, la conscience et la sentience. Elle confronte les grandes théories de la conscience aux résultats de la recherche sur les machines, examine les divergences entre experts et étudie les conséquences psychologiques, éthiques et juridiques de cette question. Un essai pour apprendre à distinguer les observations des interprétations, sans confondre comportement convaincant et expérience subjective.",
-   "slug": "lia-est-elle-consciente",
-   "theme": "conscience",
-   "theme_label": "Science & conscience",
-   "titre": "L'IA est-elle consciente ?",
    "benefices": [
     "Enquête scientifique, philosophique et juridique",
     "Grandes théories de la conscience confrontées aux machines",
     "Distinguer comportement convaincant et expérience subjective"
    ],
-   "exemple": "Si une intelligence artificielle dit qu'elle ressent de la peur, faut-il conclure qu'elle éprouve réellement cette émotion ? Il faut distinguer ce qu'elle produit, sa capacité à décrire ses états et la question de l'expérience subjective. Un comportement convaincant n'est pas à lui seul une démonstration de conscience.",
-   "pages": 204,
-   "isbn": "9798154866368",
    "broche": "https://www.amazon.fr/dp/B0HXCTZPGY",
-   "broche_note": "Broché publié le 22 décembre 2026, en vente sur Amazon.fr."
+   "broche_note": "Broché publié le 22 décembre 2026, en vente sur Amazon.fr.",
+   "cover": "ia-consciente.jpg",
+   "date": "2026-12-21",
+   "date_fr": "21 décembre 2026",
+   "exemple": "Si une intelligence artificielle dit qu'elle ressent de la peur, faut-il conclure qu'elle éprouve réellement cette émotion ? Il faut distinguer ce qu'elle produit, sa capacité à décrire ses états et la question de l'expérience subjective. Un comportement convaincant n'est pas à lui seul une démonstration de conscience.",
+   "isbn": "9798154866368",
+   "kindle": "https://www.amazon.fr/dp/B0HX31GJQ3",
+   "pages": 204,
+   "public": "Lecteurs de sciences cognitives et de philosophie, professionnels de l'IA",
+   "resume": "Une intelligence artificielle qui décrit ses états internes éprouve-t-elle réellement quelque chose ou imite-t-elle le langage de l'expérience ? Cette enquête scientifique, philosophique et juridique distingue les capacités de raisonnement, la métacognition, la conscience et la sentience. Elle confronte les grandes théories de la conscience aux résultats de la recherche sur les machines, examine les divergences entre experts et étudie les conséquences psychologiques, éthiques et juridiques de cette question. Un essai pour apprendre à distinguer les observations des interprétations, sans confondre comportement convaincant et expérience subjective.",
+   "slug": "lia-est-elle-consciente",
+   "theme": "conscience",
+   "theme_label": "Science & conscience",
+   "titre": "L'IA est-elle consciente ?"
   },
   {
    "accroche": "Science, symboles et discernement au quotidien, en seize chapitres.",
+   "benefices": [
+    "16 chapitres, scènes ordinaires et exercices courts",
+    "Science et questions de sens en dialogue",
+    "Distinguer observer, interpréter et agir"
+   ],
    "broche": "https://www.amazon.fr/dp/B0HW9HJXKH",
    "cover": "architecte.jpg",
    "date": "2026-12-16",
    "date_fr": "16 décembre 2026",
+   "exemple": "Quelqu'un ne vous salue pas. Fait observé : pas de salut. Interprétation possible : cette personne m'en veut. Mais est-ce la seule explication ? Le livre invite à distinguer observation, interprétation et action, sans croire trop vite.",
    "isbn": "9798153018072",
    "kindle": "https://www.amazon.fr/dp/B0HW9P2C4S",
    "pages": 200,
@@ -90,20 +117,20 @@
    "slug": "larchitecte-interieur",
    "theme": "discernement",
    "theme_label": "Discernement",
-   "titre": "L'Architecte intérieur",
-   "benefices": [
-    "16 chapitres, scènes ordinaires et exercices courts",
-    "Science et questions de sens en dialogue",
-    "Distinguer observer, interpréter et agir"
-   ],
-   "exemple": "Quelqu'un ne vous salue pas. Fait observé : pas de salut. Interprétation possible : cette personne m'en veut. Mais est-ce la seule explication ? Le livre invite à distinguer observation, interprétation et action, sans croire trop vite."
+   "titre": "L'Architecte intérieur"
   },
   {
    "accroche": "Ce que l'IA changera réellement d'ici 2035, au-delà des annonces.",
+   "benefices": [
+    "5 filtres pour analyser les annonces technologiques",
+    "Trois trajectoires possibles d'ici 2035",
+    "Travail, éducation, santé et vie quotidienne"
+   ],
    "broche": "https://www.amazon.fr/dp/B0HV52SJTH",
    "cover": "avenir.jpg",
    "date": "2026-12-07",
    "date_fr": "7 décembre 2026",
+   "exemple": "Une entreprise annonce qu'une IA remplacera bientôt une grande partie de son travail. Avant de conclure, quels besoins en ressources, quels coûts, quelles règles et quels usages réels rendent cette annonce plausible ? Le livre propose cinq filtres et trois trajectoires possibles pour analyser le changement jusqu'en 2035.",
    "kindle": "https://www.amazon.fr/dp/B0HV5DTD6X",
    "pages": 214,
    "public": "Professionnels, décideurs et lecteurs intéressés par l'IA",
@@ -111,20 +138,20 @@
    "slug": "lavenir-reel-de-lintelligence-artificielle",
    "theme": "prospective",
    "theme_label": "Prospective IA",
-   "titre": "L'Avenir réel de l'intelligence artificielle",
-   "benefices": [
-    "5 filtres pour analyser les annonces technologiques",
-    "Trois trajectoires possibles d'ici 2035",
-    "Travail, éducation, santé et vie quotidienne"
-   ],
-   "exemple": "Une entreprise annonce qu'une IA remplacera bientôt une grande partie de son travail. Avant de conclure, quels besoins en ressources, quels coûts, quelles règles et quels usages réels rendent cette annonce plausible ? Le livre propose cinq filtres et trois trajectoires possibles pour analyser le changement jusqu'en 2035."
+   "titre": "L'Avenir réel de l'intelligence artificielle"
   },
   {
    "accroche": "Un programme en quatre semaines contre la surcharge mentale et les interruptions.",
+   "benefices": [
+    "Programme en 4 semaines contre la surcharge mentale",
+    "28 exercices courts, 8 schémas, 10 scripts",
+    "Mode Tempête quand la semaine déraille"
+   ],
    "broche": "https://www.amazon.fr/dp/B0HV5QGT5H",
    "cover": "cerveau.jpg",
    "date": "2026-12-07",
    "date_fr": "7 décembre 2026",
+   "exemple": "Une notification vous coupe en pleine tâche. Avant d'ouvrir autre chose, notez en une phrase où vous en êtes et la prochaine action à effectuer. Vous aurez un point de reprise. Le guide propose un programme en quatre semaines et un Mode Tempête pour les journées chargées.",
    "isbn": "9798149929672",
    "kindle": "https://www.amazon.fr/dp/B0HV5HR549",
    "pages": 170,
@@ -133,13 +160,7 @@
    "slug": "reprendre-son-cerveau",
    "theme": "organisation",
    "theme_label": "Organisation",
-   "titre": "Reprendre son cerveau",
-   "benefices": [
-    "Programme en 4 semaines contre la surcharge mentale",
-    "28 exercices courts, 8 schémas, 10 scripts",
-    "Mode Tempête quand la semaine déraille"
-   ],
-   "exemple": "Une notification vous coupe en pleine tâche. Avant d'ouvrir autre chose, notez en une phrase où vous en êtes et la prochaine action à effectuer. Vous aurez un point de reprise. Le guide propose un programme en quatre semaines et un Mode Tempête pour les journées chargées."
+   "titre": "Reprendre son cerveau"
   }
  ],
  "questions": [
@@ -194,16 +215,16 @@
    "slug": "coloriage-dinosaures-4-8-ans"
   },
   {
-   "slug": "cinq-questions-aider-sans-donner-la-reponse",
-   "question": "Parents et enseignants : cinq questions pour aider sans donner la réponse",
-   "reponse_courte": "Avant de corriger un exercice, posez une seule question à la fois : qu'est-ce qu'on cherche, qu'as-tu déjà repéré, avec quoi pourrais-tu le montrer, comment vérifier ton résultat, et peux-tu refaire le raisonnement avec un autre exemple ?",
    "developpement": [
     "En classe. Sur une droite graduée, on part de 3 et on avance de quatre dixièmes. Au lieu de donner la réponse, demandez : « Combien de dixièmes sont déjà contenus dans 3 ? » L'apprenant peut retrouver 30 dixièmes, puis ajouter les quatre sauts : 34/10 = 3,4. Pour vérifier le transfert, recommencez à partir de 2 avec sept sauts.",
     "À la maison. On partage équitablement 24 autocollants entre six personnes. Demandez comment représenter six groupes, puis comment vérifier que les groupes réunis contiennent bien 24 autocollants.",
     "Avec l'IA. Demandez à l'assistant de poser une seule question, d'attendre la réponse puis d'adapter la relance, sans faire l'exercice à la place de l'apprenant. L'adulte relit la question proposée avant de la poser : l'outil ne remplace jamais son jugement. Aucune donnée d'élève n'est nécessaire.",
     "Cette fiche est une ressource originale de Cédric Noël, librement imprimable, et non un extrait du livre. Elle illustre le principe du Tuteur socratique IA : aider à penser plutôt que donner la réponse."
    ],
-   "livre": "le-tuteur-socratique-ia"
+   "livre": "le-tuteur-socratique-ia",
+   "question": "Parents et enseignants : cinq questions pour aider sans donner la réponse",
+   "reponse_courte": "Avant de corriger un exercice, posez une seule question à la fois : qu'est-ce qu'on cherche, qu'as-tu déjà repéré, avec quoi pourrais-tu le montrer, comment vérifier ton résultat, et peux-tu refaire le raisonnement avec un autre exemple ?",
+   "slug": "cinq-questions-aider-sans-donner-la-reponse"
   }
  ]
 }
