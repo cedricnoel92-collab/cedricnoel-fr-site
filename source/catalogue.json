@@ -1,6 +1,26 @@
 {
  "livres": [
   {
+   "accroche": "À 2 h 41, Manon Verrier entend sa propre voix monter de l'appartement du dessous.",
+   "benefices": [
+    "60 chapitres, environ 60 000 mots",
+    "Une voisine qui répète, nuit après nuit, des phrases prononcées portes closes",
+    "Un thriller psychologique domestique, tendu comme une écoute dans le noir"
+   ],
+   "broche": "https://www.amazon.fr/dp/B0HY443S1Y",
+   "cover": "locataire.jpg",
+   "date": "2026-12-28",
+   "date_fr": "28 décembre 2026",
+   "exemple": "Il est 2 h 41. Je suis debout dans ma cuisine, un verre d'eau à la main, et j'entends ma phrase. Elle vient d'en bas. « Tu passes mercredi, alors. » Ce n'est pas ma voix. Ce sont mes mots. Je les ai dits hier soir, ici, au téléphone, à ma sœur.",
+   "pages": 194,
+   "public": "Lecteurs de thrillers psychologiques et de suspense",
+   "resume": "À 2 h 41, Manon Verrier entend sa propre voix monter de l'appartement du dessous. Sa voix. Ses mots. Des phrases prononcées chez elle, portes closes, que personne n'aurait dû entendre. Traductrice experte auprès des tribunaux, Manon a fait de l'exactitude un métier : un mot pour un mot, jamais un de plus. Mais nuit après nuit, la femme du dessous répète ses paroles. Elle les apprend. Elle les retourne. Et elle commence à dire des choses que Manon n'a jamais dites à voix haute. Personne ne la croit. Les murs, eux, savent. Que veut la locataire du dessous ? Un thriller psychologique domestique, tendu comme une écoute dans le noir.",
+   "slug": "la-locataire-du-dessous",
+   "theme": "thriller",
+   "theme_label": "Thriller psychologique",
+   "titre": "La locataire du dessous"
+  },
+  {
    "accroche": "À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu.",
    "benefices": [
     "25 chapitres, environ 68 000 mots",
