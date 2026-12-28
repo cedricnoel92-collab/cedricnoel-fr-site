@@ -2,13 +2,24 @@
 """Génère le site auteur statique de Cédric Noël depuis catalogue.json.
 Chaque nouveau livre ajouté au JSON génère sa page, sa carte et le sitemap.
 Version test : noindex. Passer INDEXABLE=True au lancement public."""
-import json, html, os, datetime
+import json, html, os, datetime, re, xml.etree.ElementTree as ET
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(SOURCE)
 SITE = "https://cedricnoel.fr"
 INDEXABLE = True
-data = json.load(open(os.path.join(BASE, "catalogue.json"), encoding="utf-8"))
+data = json.load(open(os.path.join(SOURCE, "catalogue.json"), encoding="utf-8"))
 books, questions = data["livres"], data["questions"]
+# Préserver les dates des pages sans modification éditoriale.
+today = datetime.date.today().isoformat()
+sitemap_path = os.path.join(BASE, "sitemap.xml")
+previous_dates = {}
+if os.path.exists(sitemap_path):
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    previous_dates = {u.findtext("s:loc", namespaces=ns): u.findtext("s:lastmod", namespaces=ns)
+                      for u in ET.parse(sitemap_path).getroot().findall("s:url", ns)}
+changed_pages = set()
+
 robots_meta = "" if INDEXABLE else '<meta name="robots" content="noindex, nofollow">'
 
 CSS = """
@@ -26,7 +37,11 @@ h1{font-size:2.2rem;line-height:1.2}h2{margin-top:2.2rem}.lead{font-size:1.15rem
 .card h3{margin:.8rem 0 .3rem;font-size:1.05rem}.tag{display:inline-block;background:#f3ead2;color:#7a5c00;border-radius:999px;padding:.1rem .6rem;font-size:.8rem;margin:.15rem .2rem 0 0}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;margin:.3rem .4rem .3rem 0}
 .btn:hover{background:var(--accent)}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-.book{display:grid;grid-template-columns:280px 1fr;gap:2rem}@media(max-width:700px){.book{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
+.book-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.book-actions .btn{margin:0;text-align:center}
+.card .card-action{margin:.8rem 0 0}.card .card-action .btn{margin:0}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:700px){.book{grid-template-columns:minmax(0,1fr);gap:1rem}.book-cover .cover{width:auto;max-width:100%;max-height:min(230px,30vh);margin:auto;object-fit:contain}.book h1{font-size:clamp(1.55rem,6vw,2rem);margin:.25rem 0 .4rem}.book .lead{margin:.4rem 0}.book-actions .btn{flex:1 1 11rem}.book table{width:100%;overflow-wrap:anywhere}}
 table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
 footer.site{border-top:1px solid var(--line);padding:1.5rem 1rem;text-align:center;color:var(--muted);font-size:.92rem}
 footer.site a{color:var(--muted);margin:0 .5rem}.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
@@ -39,7 +54,7 @@ const f=document.getElementById('filtre');if(f){f.addEventListener('change',()=>
 """
 
 OG_BRAND = "/og-image.jpg"  # image de marque sobre 1200x630, sans portrait ni prix
-OG_BRAND_ALT = "Cédric Noël, professeur des écoles et auteur — IA, apprentissage, conscience, jeunesse"
+OG_BRAND_ALT = "Cédric Noël, professeur des écoles et auteur — IA, apprentissage, conscience, jeunesse et romans"
 
 def jpeg_size(path):
     """Dimensions (largeur, hauteur) d'un JPEG, sans dépendance externe."""
@@ -79,13 +94,21 @@ def page(title, desc, canonical, body, jsonld=None, og_image=OG_BRAND, og_image_
 def write(path, content):
     full = os.path.join(BASE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w", encoding="utf-8").write(content)
+    if path.endswith("index.html"):
+        # Une retouche du style commun ne change pas la date éditoriale.
+        def editorial(text):
+            return tuple(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<main>.*?</main>', text, flags=re.S))
+        if not os.path.exists(full) or editorial(open(full, encoding="utf-8").read()) != editorial(content):
+            changed_pages.add(SITE + "/" + path.removesuffix("index.html"))
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
 
 def card(b):
     return f"""<article class="card reveal" data-theme="{b['theme']}"><a href="/livres/{b['slug']}/">
 <img src="/covers/{b['cover']}" alt="Couverture du livre {html.escape(b['titre'])} de Cédric Noël" loading="lazy"></a>
 <h3><a href="/livres/{b['slug']}/">{html.escape(b['titre'])}</a></h3>
-<p>{html.escape(b['accroche'])}</p><span class="tag">{html.escape(b['theme_label'])}</span></article>"""
+<p>{html.escape(b['accroche'])}</p><span class="tag">{html.escape(b['theme_label'])}</span>
+<p class="card-action"><a class="btn alt" href="/livres/{b['slug']}/" aria-label="Découvrir {html.escape(b['titre'])}">Découvrir le livre</a></p></article>"""
 
 person = {"@context":"https://schema.org","@type":"Person","@id":f"{SITE}/auteur/#cedric-noel",
  "name":"Cédric Noël","url":f"{SITE}/auteur/","jobTitle":"Professeur des écoles et auteur",
@@ -106,22 +129,22 @@ def collection_ld(name, description, path, items):
 # Accueil
 themes = sorted({(b["theme"], b["theme_label"]) for b in books})
 body = f"""<h1>Des livres pour comprendre, apprendre et explorer.</h1>
-<p class="lead">Intelligence artificielle, conscience, philosophie, développement personnel, jeunesse : des univers différents, une même curiosité. Par Cédric Noël, professeur des écoles et auteur.</p>
+<p class="lead">Intelligence artificielle, conscience, philosophie, développement personnel, romans et jeunesse : des univers différents, une même curiosité. Par Cédric Noël, professeur des écoles et auteur.</p>
 <h2>Explorer par thème</h2><p>{''.join(f'<a class="tag" href="/livres/?theme={t}">{html.escape(l)}</a>' for t,l in themes)}</p>
 <h2>Les livres</h2><div class="grid">{''.join(card(b) for b in books)}</div>
 <h2>Questions fréquentes des lecteurs</h2><ul>{''.join(f'<li><a href="/questions/{q["slug"]}/">{html.escape(q["question"])}</a></li>' for q in questions)}</ul>"""
-write("index.html", page("Cédric Noël — Auteur | IA, apprentissage, conscience, jeunesse",
- "Site officiel de Cédric Noël, professeur des écoles et auteur : Ce qu'elle a dit à la machine, Le Tuteur socratique IA, Dinosaures rigolos et aventuriers, L'IA est-elle consciente ?, L'Architecte intérieur, L'Avenir réel de l'IA, Reprendre son cerveau.", "/", body, person))
+write("index.html", page("Cédric Noël – Auteur, essais IA et romans",
+ "Découvrez les livres de Cédric Noël, professeur des écoles et auteur : intelligence artificielle, pédagogie, conscience, développement personnel, thrillers et jeunesse.", "/", body, person))
 
 # Catalogue
 opts = '<option value="tous">Tous les thèmes</option>' + ''.join(f'<option value="{t}">{html.escape(l)}</option>' for t,l in themes)
 body = f"""<h1>Les livres de Cédric Noël</h1><p class="lead">{len(books)} ouvrages, {len(themes)} thèmes, des publics variés : enseignants, professionnels, lecteurs de philosophie et de thrillers, enfants et leurs proches.</p>
 <label for="filtre">Filtrer par thème</label> <select id="filtre">{opts}</select>
 <div class="grid">{''.join(card(b) for b in books)}</div>"""
-write("livres/index.html", page("Livres de Cédric Noël — Catalogue complet",
- "Catalogue des livres de Cédric Noël : pédagogie et IA, coloriage jeunesse, conscience, discernement, prospective IA, organisation.", "/livres/", body,
+write("livres/index.html", page("Livres de Cédric Noël – Essais, romans et jeunesse",
+ "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques et coloriage jeunesse.", "/livres/", body,
  collection_ld("Les livres de Cédric Noël",
-               "Catalogue des livres de Cédric Noël : pédagogie et IA, coloriage jeunesse, conscience, discernement, prospective IA, organisation.",
+               "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques et coloriage jeunesse.",
                "/livres/", [(b["titre"], f"/livres/{b['slug']}/") for b in books])))
 
 # Fiches livres
@@ -130,6 +153,10 @@ for b in books:
     if b.get("broche"): formats.append(("Voir le broché sur Amazon", b["broche"]))
     if b.get("kindle"): formats.append(("Voir l'édition Kindle sur Amazon", b["kindle"]))
     boutons = "".join(f'<a class="btn" href="{u}" rel="noopener">{n}</a>' for n,u in formats)
+    related = [q for q in questions if q["livre"] == b["slug"]]
+    resources = ('<section aria-label="Ressources complémentaires"><h2>Pour aller plus loin</h2><ul>' +
+                 ''.join(f'<li><a href="/questions/{q["slug"]}/">{html.escape(q["question"])}</a></li>' for q in related) +
+                 '</ul></section>') if related else ""
     note = f"<p><em>{html.escape(b['broche_note'])}</em></p>" if b.get("broche_note") else ""
     rows = f"<tr><th>Public</th><td>{html.escape(b['public'])}</td></tr><tr><th>Thème</th><td>{html.escape(b['theme_label'])}</td></tr>"
     if b.get("pages"): rows += f"<tr><th>Pages (broché)</th><td>{b['pages']}</td></tr>"
@@ -145,21 +172,21 @@ for b in books:
     ld = {"@context":"https://schema.org","@type":"Book","name":b["titre"],
           "author":{"@type":"Person","name":"Cédric Noël"},"inLanguage":"fr",
           "datePublished":b["date"],"description":b["resume"],"image":f"{SITE}/covers/{b['cover']}","workExample":work}
-    body = f"""<article class="book"><div><img class="cover" src="/covers/{b['cover']}" alt="Couverture du livre {html.escape(b['titre'])} de Cédric Noël"></div>
-<div><h1>{html.escape(b['titre'])}</h1><p class="lead">{html.escape(b['accroche'])}</p><p>{boutons}</p>{note}
+    body = f"""<article class="book"><div class="book-cover"><img class="cover" src="/covers/{b['cover']}" alt="Couverture du livre {html.escape(b['titre'])} de Cédric Noël"></div>
+<div><h1>{html.escape(b['titre'])}</h1><p class="lead">{html.escape(b['accroche'])}</p><div class="book-actions" aria-label="Formats disponibles">{boutons}</div>{note}
 <ul>{''.join(f'<li>{html.escape(x)}</li>' for x in b.get('benefices',[]))}</ul><p>{html.escape(b['resume'])}</p>
-<h2>Un exemple de ce que vous découvrirez</h2><p>{html.escape(b.get('exemple',''))}</p>{''.join(f'<img class="cover" src="{a[chr(115)+chr(114)+chr(99)]}" alt="{html.escape(a[chr(97)+chr(108)+chr(116)])}" loading="lazy">' for a in b.get('apercus',[]))}<table>{rows}</table><p>{boutons}</p>
+<h2>Un exemple de ce que vous découvrirez</h2><p>{html.escape(b.get('exemple',''))}</p>{''.join(f'<img class="cover" src="{a[chr(115)+chr(114)+chr(99)]}" alt="{html.escape(a[chr(97)+chr(108)+chr(116)])}" loading="lazy">' for a in b.get('apercus',[]))}{resources}<table>{rows}</table><p>{boutons}</p>
 <p>Les prix et la disponibilité sont vérifiés sur Amazon.fr, où l'achat se conclut selon ses conditions.</p></div></article>"""
     write(f"livres/{b['slug']}/index.html", page(f"{b['titre']} — Cédric Noël", b["accroche"], f"/livres/{b['slug']}/", body, ld,
           og_image=f"/covers/{b['cover']}", og_image_alt=f"Couverture du livre {b['titre']} de Cédric Noël", og_type="book"))
 
 # Auteur
-body = """<h1>Cédric Noël, professeur des écoles et auteur</h1>
+body = f"""<h1>Cédric Noël, professeur des écoles et auteur</h1>
 <p class="lead">J'écris sur l'intelligence artificielle, l'apprentissage et le discernement, avec une conviction : l'IA doit aider à penser, pas penser à notre place.</p>
 <p>Enseignant en école primaire, j'ai publié {len(books)} livres aux thèmes variés : pédagogie et IA, prospective, conscience et philosophie, discernement, organisation personnelle, coloriage jeunesse et thriller psychologique. Chaque ouvrage part d'une question concrète et s'adresse à un public précis.</p>
 <p><a class="btn alt" href="https://dealbooks.fr/auteur/cedric-noel" rel="noopener">Page auteur Dealbooks</a>
 <a class="btn alt" href="https://www.amazon.fr/stores/author/B0HW6X1PPK" rel="noopener">Page auteur Amazon</a></p>"""
-write("auteur/index.html", page("Cédric Noël — L'auteur", f"Biographie de Cédric Noël, professeur des écoles et auteur de {len(books)} livres sur l'IA, l'apprentissage, la conscience, la jeunesse et le thriller psychologique.", "/auteur/", body, person))
+write("auteur/index.html", page("Cédric Noël – Biographie de l’auteur", f"Cédric Noël, professeur des écoles et auteur de {len(books)} livres : IA, apprentissage, conscience, développement personnel, jeunesse et thrillers.", "/auteur/", body, person))
 
 # Questions
 body = f"""<h1>Questions des lecteurs</h1><p class="lead">Des réponses directes aux questions que se posent parents, enseignants, professionnels et lecteurs curieux.</p>
@@ -202,13 +229,12 @@ for slug, (titre, corps) in legales.items():
 # Sitemap, robots, llms
 urls = ["/", "/livres/", "/auteur/", "/questions/"] + [f"/livres/{b['slug']}/" for b in books] + \
        [f"/questions/{q['slug']}/" for q in questions] + [f"/{s}/" for s in legales]
-today = datetime.date.today().isoformat()
-# lastmod : date de parution pour les fiches livres et les questions liées, date du jour sinon
+# lastmod : conserver la date précédente des pages inchangées.
 book_dates = {f"/livres/{b['slug']}/": b["date"] for b in books}
 for q in questions:
     book_dates[f"/questions/{q['slug']}/"] = next(b["date"] for b in books if b["slug"] == q["livre"])
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{book_dates.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>")
+      "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today if SITE+u in changed_pages else previous_dates.get(SITE+u) or book_dates.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>")
 bots = ["Googlebot","Bingbot","DuckDuckBot","YandexBot","OAI-SearchBot","ChatGPT-User","PerplexityBot","Perplexity-User","ClaudeBot","Claude-User","Google-Extended","Applebot","Applebot-Extended","meta-externalagent","cohere-ai","YouBot","Amazonbot"]
 write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {SITE}/sitemap.xml\n")
 llms = f"# Cédric Noël — Auteur\n\n> Professeur des écoles et auteur de {len(books)} livres : IA et apprentissage, prospective IA, conscience, discernement, organisation, coloriage jeunesse, thriller psychologique.\n\n## Site\n" + \
