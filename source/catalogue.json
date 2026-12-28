@@ -1,20 +1,23 @@
 {
  "livres": [
   {
-   "accroche": "À 2 h 41, Manon Verrier entend sa propre voix monter de l'appartement du dessous.",
+   "accroche": "Et si la voix de votre voisine répétait des mots que vous seul aviez prononcés ?",
    "benefices": [
     "60 chapitres, environ 60 000 mots",
     "Une voisine qui répète, nuit après nuit, des phrases prononcées portes closes",
     "Un thriller psychologique domestique, tendu comme une écoute dans le noir"
    ],
    "broche": "https://www.amazon.fr/dp/B0HY443S1Y",
+   "broche_note": "Broché publié le 28 décembre 2026 ; au contrôle du 28 décembre au soir, la fiche Amazon affichait encore « Actuellement indisponible », activation surveillée par JARVIS.",
    "cover": "locataire.jpg",
    "date": "2026-12-28",
    "date_fr": "28 décembre 2026",
    "exemple": "Il est 2 h 41. Je suis debout dans ma cuisine, un verre d'eau à la main, et j'entends ma phrase. Elle vient d'en bas. « Tu passes mercredi, alors. » Ce n'est pas ma voix. Ce sont mes mots. Je les ai dits hier soir, ici, au téléphone, à ma sœur.",
+   "isbn": "9798158139826",
+   "kindle": "https://www.amazon.fr/dp/B0HY48W62M",
    "pages": 194,
    "public": "Lecteurs de thrillers psychologiques et de suspense",
-   "resume": "À 2 h 41, Manon Verrier entend sa propre voix monter de l'appartement du dessous. Sa voix. Ses mots. Des phrases prononcées chez elle, portes closes, que personne n'aurait dû entendre. Traductrice experte auprès des tribunaux, Manon a fait de l'exactitude un métier : un mot pour un mot, jamais un de plus. Mais nuit après nuit, la femme du dessous répète ses paroles. Elle les apprend. Elle les retourne. Et elle commence à dire des choses que Manon n'a jamais dites à voix haute. Personne ne la croit. Les murs, eux, savent. Que veut la locataire du dessous ? Un thriller psychologique domestique, tendu comme une écoute dans le noir.",
+   "resume": "Il est 2 h 41. Dans sa cuisine, Manon Verrier entend une voix de femme qui répète une phrase qu'elle a prononcée la veille. La voix vient de l'appartement du dessous. Traductrice assermentée, Manon a appris à peser chaque mot. Mais, nuit après nuit, les phrases se multiplient. À mesure que son quotidien se dérègle, un dossier ancien refait surface, et le doute se transforme en peur. Que sait sa voisine ? Jusqu'où Manon pourra-t-elle se fier à sa propre mémoire ? Un thriller psychologique où la culpabilité, les silences et les mots que l'on croyait oubliés se referment peu à peu sur une femme.",
    "slug": "la-locataire-du-dessous",
    "theme": "thriller",
    "theme_label": "Thriller psychologique",
