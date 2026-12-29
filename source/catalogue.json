@@ -142,7 +142,9 @@
    "slug": "lia-est-elle-consciente",
    "theme": "conscience",
    "theme_label": "Science & conscience",
-   "titre": "L'IA est-elle consciente ?"
+   "titre": "L'IA est-elle consciente ?",
+   "video": "/videos/ia-est-elle-consciente-promo.mp4",
+   "video_duree": "PT32S"
   },
   {
    "accroche": "Science, symboles et discernement au quotidien, en seize chapitres.",
