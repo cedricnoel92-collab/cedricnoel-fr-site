@@ -159,6 +159,11 @@ for b in books:
                  ''.join(f'<li><a href="/questions/{q["slug"]}/">{html.escape(q["question"])}</a></li>' for q in related) +
                  '</ul></section>') if related else ""
     note = f"<p><em>{html.escape(b['broche_note'])}</em></p>" if b.get("broche_note") else ""
+    by_slug = {x["slug"]: x for x in books}
+    lectures = ('<section aria-label="Lectures complémentaires"><h2>Pour prolonger la lecture</h2><ul>' +
+                ''.join(f'<li><a href="/livres/{l["slug"]}/">{html.escape(by_slug[l["slug"]]["titre"])}</a> — {html.escape(l["texte"])}</li>'
+                        for l in b.get("lectures", []) if l["slug"] in by_slug) +
+                '</ul></section>') if b.get("lectures") else ""
     rows = f"<tr><th>Public</th><td>{html.escape(b['public'])}</td></tr><tr><th>Thème</th><td>{html.escape(b['theme_label'])}</td></tr>"
     if b.get("pages"): rows += f"<tr><th>Pages (broché)</th><td>{b['pages']}</td></tr>"
     if b.get("isbn"): rows += f"<tr><th>ISBN (broché)</th><td>{b['isbn']}</td></tr>"
@@ -170,8 +175,8 @@ for b in books:
         if b.get("pages"): w["numberOfPages"] = b["pages"]
         work.append(w)
     if b.get("kindle"): work.append({"@type":"Book","bookFormat":"https://schema.org/EBook","url":b["kindle"]})
-    ld = {"@context":"https://schema.org","@type":"Book","name":b["titre"],
-          "author":{"@type":"Person","name":"Cédric Noël"},"inLanguage":"fr",
+    ld = {"@context":"https://schema.org","@type":"Book","@id":f"{SITE}/livres/{b['slug']}/#book","name":b["titre"],
+          "author":author_ref,"inLanguage":"fr",
           "datePublished":b["date"],"description":b["resume"],"image":f"{SITE}/covers/{b['cover']}","workExample":work}
     video_html = ""
     if b.get("video"):
@@ -189,7 +194,7 @@ for b in books:
     body = f"""<article class="book"><div class="book-cover"><img class="cover" src="/covers/{b['cover']}" alt="Couverture du livre {html.escape(b['titre'])} de Cédric Noël"></div>
 <div><h1>{html.escape(b['titre'])}</h1><p class="lead">{html.escape(b['accroche'])}</p><div class="book-actions" aria-label="Formats disponibles">{boutons}</div>{note}
 <ul>{''.join(f'<li>{html.escape(x)}</li>' for x in b.get('benefices',[]))}</ul><p>{html.escape(b['resume'])}</p>
-<h2>Un exemple de ce que vous découvrirez</h2><p>{html.escape(b.get('exemple',''))}</p>{''.join(f'<img class="cover" src="{a[chr(115)+chr(114)+chr(99)]}" alt="{html.escape(a[chr(97)+chr(108)+chr(116)])}" loading="lazy">' for a in b.get('apercus',[]))}{video_html}{resources}<table>{rows}</table><p>{boutons}</p>
+<h2>Un exemple de ce que vous découvrirez</h2><p>{html.escape(b.get('exemple',''))}</p>{''.join(f'<img class="cover" src="{a[chr(115)+chr(114)+chr(99)]}" alt="{html.escape(a[chr(97)+chr(108)+chr(116)])}" loading="lazy">' for a in b.get('apercus',[]))}{video_html}{resources}{lectures}<table>{rows}</table><p>{boutons}</p>
 <p>Les prix et la disponibilité sont vérifiés sur Amazon.fr, où l'achat se conclut selon ses conditions.</p></div></article>"""
     write(f"livres/{b['slug']}/index.html", page(f"{b['titre']} — Cédric Noël", b["accroche"], f"/livres/{b['slug']}/", body, ld,
           og_image=f"/covers/{b['cover']}", og_image_alt=f"Couverture du livre {b['titre']} de Cédric Noël", og_type="book"))
