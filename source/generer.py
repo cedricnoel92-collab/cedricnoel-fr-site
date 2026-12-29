@@ -177,7 +177,7 @@ for b in books:
     if b.get("video"):
         ld["subjectOf"] = {"@type":"VideoObject","name":f"{b['titre']} — vidéo de présentation",
                            "description":b.get("video_legende") or b["accroche"],"thumbnailUrl":f"{SITE}/covers/{b['cover']}",
-                           "uploadDate":"2026-12-29","duration":"PT32S","contentUrl":f"{SITE}{b['video']}"}
+                           "uploadDate":"2026-12-29","duration":b.get("video_duree","PT32S"),"contentUrl":f"{SITE}{b['video']}"}
         legende = f'<figcaption>{html.escape(b["video_legende"])}</figcaption>' if b.get("video_legende") else ""
         video_html = (f'<h2>Le livre en vidéo</h2><figure class="book-video">'
                       f'<video controls playsinline preload="metadata" poster="/covers/{b["cover"]}" '

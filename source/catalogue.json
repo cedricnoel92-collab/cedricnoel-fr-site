@@ -20,7 +20,9 @@
    "slug": "la-locataire-du-dessous",
    "theme": "thriller",
    "theme_label": "Thriller psychologique",
-   "titre": "La locataire du dessous"
+   "titre": "La locataire du dessous",
+   "video": "/videos/locataire-du-dessous-promo.mp4",
+   "video_duree": "PT31S"
   },
   {
    "accroche": "À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu.",
