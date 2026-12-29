@@ -265,6 +265,10 @@ body = f"""<section class="author-intro" aria-labelledby="titre-auteur">
 <p class="lead">Professeur des écoles et auteur, j’explore à travers mes livres les questions qui nous font réfléchir, les histoires qui nous captivent et les moments qui nous rapprochent. Du thriller psychologique aux essais, en passant par les guides pratiques, chaque ouvrage invite à découvrir un univers différent.</p>
 <a class="btn" href="/livres/">Découvrir tous mes livres</a>
 </section>
+<section class="author-video" aria-labelledby="video-auteur">
+<h2 id="video-auteur">Présentation en vidéo</h2>
+<figure class="book-video"><video controls playsinline preload="metadata" poster="/videos/presentation-auteur-poster.jpg" aria-label="Vidéo de présentation de Cédric Noël et de ses livres"><source src="/videos/presentation-auteur.mp4" type="video/mp4">Votre navigateur ne peut pas lire cette vidéo. <a href="/videos/presentation-auteur.mp4">Télécharger la vidéo de présentation</a>.</video></figure>
+</section>
 <section class="author-universes" aria-labelledby="univers-titre">
 <h2 id="univers-titre">Mes univers d’écriture</h2>
 <p>À chaque envie de lecture, un univers à explorer.</p>
@@ -276,8 +280,15 @@ body = f"""<section class="author-intro" aria-labelledby="titre-auteur">
 <p><a class="btn alt" href="https://dealbooks.fr/auteur/cedric-noel" rel="noopener">Page auteur Dealbooks</a>
 <a class="btn alt" href="https://www.amazon.fr/stores/author/B0HW6X1PPK" rel="noopener">Page auteur Amazon</a></p>
 </section>"""
+author_ld = {"@context":"https://schema.org","@graph":[
+    {k: v for k, v in person.items() if k != "@context"},
+    {"@type":"VideoObject","name":"Présentation de Cédric Noël et de ses livres",
+     "description":"Vidéo de présentation de Cédric Noël, professeur des écoles et auteur, et de ses univers d'écriture.",
+     "thumbnailUrl":f"{SITE}/videos/presentation-auteur-poster.jpg",
+     "uploadDate":"2026-12-29","duration":"PT46S","contentUrl":f"{SITE}/videos/presentation-auteur.mp4",
+     "about":author_ref}]}
 write("auteur/index.html", page("Cédric Noël – Auteur aux multiples univers",
- "Cédric Noël, professeur des écoles et auteur : découvrez ses romans, thrillers, essais et guides pratiques.", "/auteur/", body, person, extra_css=AUTHOR_CSS))
+ "Cédric Noël, professeur des écoles et auteur : découvrez ses romans, thrillers, essais et guides pratiques.", "/auteur/", body, author_ld, extra_css=AUTHOR_CSS + "\n.author-video .book-video{margin:0 auto}\n.author-video h2{text-align:center}"))
 
 # Questions
 body = f"""<h1>Questions des lecteurs</h1><p class="lead">Des réponses directes aux questions que se posent parents, enseignants, professionnels et lecteurs curieux.</p>
