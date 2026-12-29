@@ -55,7 +55,7 @@ const f=document.getElementById('filtre');if(f){f.addEventListener('change',()=>
 """
 
 OG_BRAND = "/og-image.jpg"  # image de marque sobre 1200x630, sans portrait ni prix
-OG_BRAND_ALT = "Cédric Noël, professeur des écoles et auteur — IA, apprentissage, conscience, jeunesse et romans"
+OG_BRAND_ALT = "Cédric Noël, professeur des écoles et auteur — IA, apprentissage, conscience et romans"
 
 def jpeg_size(path):
     """Dimensions (largeur, hauteur) d'un JPEG, sans dépendance externe."""
@@ -113,7 +113,7 @@ def card(b):
 
 person = {"@context":"https://schema.org","@type":"Person","@id":f"{SITE}/auteur/#cedric-noel",
  "name":"Cédric Noël","url":f"{SITE}/auteur/","jobTitle":"Professeur des écoles et auteur",
- "description":"Professeur des écoles et auteur de romans, essais, guides pratiques et livres illustrés. Ses ouvrages abordent la réflexion, l'apprentissage, les histoires et la vie familiale.",
+ "description":"Professeur des écoles et auteur de romans, essais et guides pratiques. Ses ouvrages abordent la réflexion, l'apprentissage, les histoires et le discernement.",
  "sameAs":["https://dealbooks.fr/auteur/cedric-noel","https://www.amazon.fr/stores/author/B0HW6X1PPK"]}
 author_ref = {"@type":"Person","@id":person["@id"],"name":"Cédric Noël","url":person["url"]}
 website_ref = {"@type":"WebSite","@id":f"{SITE}/#site","name":"Cédric Noël — Auteur","url":f"{SITE}/","inLanguage":"fr","author":author_ref}
@@ -130,22 +130,22 @@ def collection_ld(name, description, path, items):
 # Accueil
 themes = sorted({(b["theme"], b["theme_label"]) for b in books})
 body = f"""<h1>Des livres pour comprendre, apprendre et explorer.</h1>
-<p class="lead">Intelligence artificielle, conscience, philosophie, développement personnel, romans et jeunesse : des univers différents, une même curiosité. Par Cédric Noël, professeur des écoles et auteur.</p>
+<p class="lead">Intelligence artificielle, conscience, philosophie, développement personnel, romans : des univers différents, une même curiosité. Par Cédric Noël, professeur des écoles et auteur.</p>
 <h2>Explorer par thème</h2><p>{''.join(f'<a class="tag" href="/livres/?theme={t}">{html.escape(l)}</a>' for t,l in themes)}</p>
 <h2>Les livres</h2><div class="grid">{''.join(card(b) for b in books)}</div>
 <h2>Questions fréquentes des lecteurs</h2><ul>{''.join(f'<li><a href="/questions/{q["slug"]}/">{html.escape(q["question"])}</a></li>' for q in questions)}</ul>"""
-write("index.html", page("Cédric Noël – Auteur de romans, essais et livres illustrés",
- "Découvrez les univers de Cédric Noël : romans et thrillers, essais et réflexion, pédagogie, développement personnel et livres pour la jeunesse et la famille.", "/", body, person))
+write("index.html", page("Cédric Noël – Auteur de romans et d'essais",
+ "Découvrez les univers de Cédric Noël : romans et thrillers, essais et réflexion, pédagogie et développement personnel.", "/", body, person))
 
 # Catalogue
 opts = '<option value="tous">Tous les thèmes</option>' + ''.join(f'<option value="{t}">{html.escape(l)}</option>' for t,l in themes)
-body = f"""<h1>Les livres de Cédric Noël</h1><p class="lead">{len(books)} ouvrages, {len(themes)} thèmes, des publics variés : enseignants, professionnels, lecteurs de philosophie et de thrillers, enfants et leurs proches.</p>
+body = f"""<h1>Les livres de Cédric Noël</h1><p class="lead">{len(books)} ouvrages, {len(themes)} thèmes, des publics variés : enseignants, professionnels, lecteurs de philosophie et de thrillers.</p>
 <label for="filtre">Filtrer par thème</label> <select id="filtre">{opts}</select>
 <div class="grid">{''.join(card(b) for b in books)}</div>"""
-write("livres/index.html", page("Livres de Cédric Noël – Essais, romans et jeunesse",
- "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques et coloriage jeunesse.", "/livres/", body,
+write("livres/index.html", page("Livres de Cédric Noël – Essais, romans et guides",
+ "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques.", "/livres/", body,
  collection_ld("Les livres de Cédric Noël",
-               "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques et coloriage jeunesse.",
+               "Découvrez les livres de Cédric Noël : essais sur l’IA, apprentissage, conscience, organisation, thrillers psychologiques.",
                "/livres/", [(b["titre"], f"/livres/{b['slug']}/") for b in books])))
 
 # Fiches livres
@@ -262,7 +262,7 @@ AUTHOR_CSS = """
 body = f"""<section class="author-intro" aria-labelledby="titre-auteur">
 <p class="author-kicker">Professeur des écoles · Auteur</p>
 <h1 id="titre-auteur">Cédric Noël, auteur aux multiples univers</h1>
-<p class="lead">Professeur des écoles et auteur, j’explore à travers mes livres les questions qui nous font réfléchir, les histoires qui nous captivent et les moments qui nous rapprochent. Du thriller psychologique aux essais, en passant par les guides pratiques et les livres illustrés, chaque ouvrage invite à découvrir un univers différent.</p>
+<p class="lead">Professeur des écoles et auteur, j’explore à travers mes livres les questions qui nous font réfléchir, les histoires qui nous captivent et les moments qui nous rapprochent. Du thriller psychologique aux essais, en passant par les guides pratiques, chaque ouvrage invite à découvrir un univers différent.</p>
 <a class="btn" href="/livres/">Découvrir tous mes livres</a>
 </section>
 <section class="author-universes" aria-labelledby="univers-titre">
@@ -277,7 +277,7 @@ body = f"""<section class="author-intro" aria-labelledby="titre-auteur">
 <a class="btn alt" href="https://www.amazon.fr/stores/author/B0HW6X1PPK" rel="noopener">Page auteur Amazon</a></p>
 </section>"""
 write("auteur/index.html", page("Cédric Noël – Auteur aux multiples univers",
- "Cédric Noël, professeur des écoles et auteur : découvrez ses romans, thrillers, essais, guides pratiques et livres illustrés pour la jeunesse et la famille.", "/auteur/", body, person, extra_css=AUTHOR_CSS))
+ "Cédric Noël, professeur des écoles et auteur : découvrez ses romans, thrillers, essais et guides pratiques.", "/auteur/", body, person, extra_css=AUTHOR_CSS))
 
 # Questions
 body = f"""<h1>Questions des lecteurs</h1><p class="lead">Des réponses directes aux questions que se posent parents, enseignants, professionnels et lecteurs curieux.</p>
@@ -328,7 +328,7 @@ write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
       "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today if SITE+u in changed_pages else previous_dates.get(SITE+u) or book_dates.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>")
 bots = ["Googlebot","Bingbot","DuckDuckBot","YandexBot","OAI-SearchBot","ChatGPT-User","PerplexityBot","Perplexity-User","ClaudeBot","Claude-User","Google-Extended","Applebot","Applebot-Extended","meta-externalagent","cohere-ai","YouBot","Amazonbot"]
 write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {SITE}/sitemap.xml\n")
-llms = f"# Cédric Noël — Auteur\n\n> Professeur des écoles et auteur de {len(books)} livres : romans et thrillers, essais et réflexion, pédagogie et développement personnel, jeunesse et famille.\n\n## Site\n" + \
+llms = f"# Cédric Noël — Auteur\n\n> Professeur des écoles et auteur de {len(books)} livres : romans et thrillers, essais et réflexion, pédagogie et développement personnel.\n\n## Site\n" + \
        f"- [Accueil]({SITE}/) : présentation des livres et des thèmes de Cédric Noël.\n" + \
        f"- [Livres]({SITE}/livres/) : catalogue complet des livres de Cédric Noël.\n" + \
        f"- [L'auteur]({SITE}/auteur/) : biographie de Cédric Noël, professeur des écoles et auteur.\n" + \

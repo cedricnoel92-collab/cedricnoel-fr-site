@@ -1,6 +1,6 @@
 # Cédric Noël — Auteur
 
-> Professeur des écoles et auteur de 8 livres : romans et thrillers, essais et réflexion, pédagogie et développement personnel, jeunesse et famille.
+> Professeur des écoles et auteur de 7 livres : romans et thrillers, essais et réflexion, pédagogie et développement personnel.
 
 ## Site
 - [Accueil](https://cedricnoel.fr/) : présentation des livres et des thèmes de Cédric Noël.
@@ -12,7 +12,6 @@
 - [La locataire du dessous](https://cedricnoel.fr/livres/la-locataire-du-dessous/) : Et si la voix de votre voisine répétait des mots que vous seul aviez prononcés ?
 - [Ce qu'elle a dit à la machine](https://cedricnoel.fr/livres/ce-quelle-a-dit-a-la-machine/) : À 2 h 47, Léa a confié ses derniers secrets à une intelligence artificielle. Puis elle a disparu.
 - [Le Tuteur socratique IA](https://cedricnoel.fr/livres/le-tuteur-socratique-ia/) : Apprendre avec l'IA sans déléguer sa pensée, grâce à la méthode SOCRATE-6.
-- [Dinosaures rigolos et aventuriers](https://cedricnoel.fr/livres/dinosaures-rigolos-et-aventuriers/) : 40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.
 - [L'IA est-elle consciente ?](https://cedricnoel.fr/livres/lia-est-elle-consciente/) : Enquête scientifique, philosophique et juridique sur la conscience des machines.
 - [L'Architecte intérieur](https://cedricnoel.fr/livres/larchitecte-interieur/) : Science, symboles et discernement au quotidien, en seize chapitres.
 - [L'Avenir réel de l'intelligence artificielle](https://cedricnoel.fr/livres/lavenir-reel-de-lintelligence-artificielle/) : Ce que l'IA changera réellement d'ici 2035, au-delà des annonces.
@@ -23,7 +22,6 @@
 - [Qu'est-ce que la méthode SOCRATE-6 ?](https://cedricnoel.fr/questions/methode-socrates-6/)
 - [Une IA peut-elle vraiment être consciente ?](https://cedricnoel.fr/questions/ia-consciente-ou-imitation/)
 - [Comment réduire la surcharge mentale en quatre semaines ?](https://cedricnoel.fr/questions/reduire-surcharge-mentale/)
-- [Quel livre de coloriage dinosaures pour un enfant de 4 à 8 ans ?](https://cedricnoel.fr/questions/coloriage-dinosaures-4-8-ans/)
 - [Parents et enseignants : cinq questions pour aider sans donner la réponse](https://cedricnoel.fr/questions/cinq-questions-aider-sans-donner-la-reponse/)
 
 ## Informations
