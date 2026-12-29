@@ -63,7 +63,8 @@
    "slug": "le-tuteur-socratique-ia",
    "theme": "pedagogie",
    "theme_label": "IA & apprentissage",
-   "titre": "Le Tuteur socratique IA"
+   "titre": "Le Tuteur socratique IA",
+   "video": "/videos/tuteur-socratique-ia-promo.mp4"
   },
   {
    "accroche": "40 scènes de coloriage dinosaures pour les enfants de 4 à 8 ans, en grand format.",
@@ -161,8 +162,7 @@
    "theme": "prospective",
    "theme_label": "Prospective IA",
    "titre": "L'Avenir réel de l'intelligence artificielle",
-   "video": "/videos/avenir-reel-ia-promo.mp4",
-   "video_legende": "Vidéo de présentation du livre (32 secondes) : les 5 filtres de réalité et les trois trajectoires de l'intelligence artificielle d'ici 2035."
+   "video": "/videos/avenir-reel-ia-promo.mp4"
   },
   {
    "accroche": "Un programme en quatre semaines contre la surcharge mentale et les interruptions.",
